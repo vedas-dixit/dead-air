@@ -24,7 +24,7 @@ Site: https://deadair.vedasdixit.com
 
 A sender fills in a short form and presses "Go on air". The device plays a few seconds of data-over-sound, the kind of screech an old modem made. A phone with the Listen page open hears it, checks it, and shows the alert in the listener's language.
 
-Every demo and sample alert is a TEST alert. The Broadcast page asks you to confirm before it sends one that is not.
+The Play test alert button and every built-in sample send a TEST alert. The demo video shows one alert sent with TEST off, to show what a real alert card looks like. The Broadcast page asks you to confirm before it sends one that is not.
 
 ## How it works
 
@@ -88,21 +88,25 @@ The paragraph and the commit numbers are in the [README](README.md#how-it-was-bu
 
 ## Field tests
 
-All results are informal and were taken on 21 Nov 2026. The sender was a MacBook Pro M4 playing through its built-in speakers at full volume (about 85 dB). The listener was a Samsung Galaxy S25 Ultra, indoors, with some distant household noise. Each alert is played twice.
+All results are informal. The sender was a MacBook Pro M4 playing through its built-in speakers. Each alert is played twice.
 
-| Distance | Tries | Result |
-|---|---|---|
-| 8 ft (2.4 m) | Not counted | Both plays heard every time, no errors |
-| 15 ft (4.6 m) | Not counted | Alerts received, but sometimes only one of the two plays was heard |
-| 21 ft (6.4 m), next room through an open doorway | 4 | 3 of 4 alerts received, each on one play only |
+- **21 Nov 2026.** Full volume (about 85 dB). The listener was a Samsung Galaxy S25 Ultra, indoors, with some distant household noise.
+- **1 Dec 2026.** The listener was an iPad Pro M5 in Chrome, across a room, indoors, with some noise. This alert was sent with TEST off, and it is the clip used in the demo video.
+
+| Listener | Distance | Tries | Result |
+|---|---|---|---|
+| Galaxy S25 Ultra | 8 ft (2.4 m) | Not counted | Both plays heard every time, no errors |
+| Galaxy S25 Ultra | 15 ft (4.6 m) | Not counted | Alerts received, but sometimes only one of the two plays was heard |
+| Galaxy S25 Ultra | 21 ft (6.4 m), next room through an open doorway | 4 | 3 of 4 alerts received, each on one play only |
+| iPad Pro M5, Chrome | About 10 ft (3.0 m), across a room | 4 or 5, not counted exactly | Alert received, successes not counted |
 
 Playing each alert twice is what kept alerts arriving when a single play was missed. Exact counts over 10 presses per distance were not done.
 
 ## Known limits
 
 - **A phone listens only while the Listen page is open with its screen on.** A phone pauses a web page when the screen is off, so a phone in a pocket hears nothing. The page asks for a screen wake lock while it listens, which helps only while the page stays in view.
-- Tested on one pair of devices (a MacBook and an Android phone), up to 21 ft, with household noise. Nothing was tried on Safari or iOS, on a real radio or loudspeaker, or in a loud room.
-- The offline, language, read-aloud and Pass it on checks on real devices were written as steps and not run. Tests cover only part of each.
+- Sound was tested with one sender, a MacBook, and two listeners: an Android phone up to 21 ft with household noise, and one iPad (iPad Pro M5 in Chrome) at about 10 ft across a room. No iPhone and no Safari were tried, and nothing was tried on a real radio or loudspeaker or in a loud room.
+- The real-device checks were run by hand on one phone only, a Samsung Galaxy S25 Ultra in Chrome, and all of them worked: opening the app in airplane mode after one load, receiving an alert in airplane mode, opening the front page with no network, adding the app to the Home Screen and opening it from there, switching between English and Hindi, the flash and buzz on a new alert, and Read aloud. Not run: the Pass it on check on real devices (tests cover only part of it), and a controlled test of each feature in a closed room with the noise raised step by step from quiet to loud.
 - The check catches damage. It does not prove who sent an alert. Anyone who can play sound near a listener can send an alert that passes.
 - Expiry uses the phone's own clock. A wrong clock can make an alert look current for longer than it should. A clock that is more than 5 minutes behind the sent time shows a clock warning instead of "current".
 - The Hindi text was written by a machine and no native speaker has checked it. [`docs/translation-check.md`](docs/translation-check.md) lists 316 entries, all marked as needing a human check. Only English and Hindi are shipped. Place names are shown exactly as sent and are not translated.
@@ -158,6 +162,7 @@ The message code has three property tests: any alert survives encode then decode
 - Common Alerting Protocol 1.2 (OASIS), which the message fields follow.
 - Front page pictures. The two Cyclone Fani night views (30 April 2019 and 5 May 2019): NASA Earth Observatory (Lauren Dauphin), with Black Marble data from NASA Goddard and Landsat data from USGS. The acoustic coupler modem photo: secretlondon123, CC BY-SA 2.0, resized, from Wikimedia Commons. The phone illustration is AI-generated. Full lines and links are in [`docs/design/front/credits.md`](docs/design/front/credits.md).
 - README images. The pictures in `docs/readme/` were made with Claude Code from captures of the running app. The phone frame around the screens is a device mockup supplied by the owner, and the status bar in it is drawn.
+- Demo video: the animation was made with HyperFrames and Claude Code, the narration is a computer voice, and the demo clip and the Kiro screen recording are real.
 - The flower on the front page is the owner's own drawing.
 - Sources for every number and claim on the front page are linked next to it.
 - Dev tools: Vite, Vitest, fast-check, TypeScript, and the Model Context Protocol SDK with zod for the ears server.

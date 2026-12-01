@@ -235,7 +235,7 @@ Needs human check: 316
 | text.front.s1.h.a | When the internet  | जब इंटरनेट  | needs human check |
 | text.front.s1.h.dies | dies | मर जाता है | needs human check |
 | text.front.s1.h.b | , the radio still speaks. | , तब भी रेडियो बोलता है। | needs human check |
-| text.front.s1.under | Dead Air sends a short alert as sound. A nearby phone with the Listen page open can pick it up and show the message in the listener’s language, even when there’s no internet or mobile signal. | Dead Air आपातकालीन चेतावनी को कुछ सेकंड की आवाज़ में बदल देता है। यह पृष्ठ खुला रखने वाला कोई भी फ़ोन इसे सुनता है और बिना नेटवर्क के पाठक की अपनी भाषा में चेतावनी दिखाता है। | needs human check |
+| text.front.s1.under | Dead Air sends a short alert as sound. A nearby phone with the Listen page open can pick it up and show the message in the listener’s language, even when there’s no internet or mobile signal. | Dead Air एक छोटी चेतावनी को आवाज़ के रूप में भेजता है। पास का कोई फ़ोन, जिस पर सुनने का पृष्ठ खुला हो, उसे सुन सकता है और संदेश को सुनने वाले की भाषा में दिखा सकता है, तब भी जब इंटरनेट या मोबाइल सिग्नल न हो। | needs human check |
 | text.front.s1.btn.play | Play test alert | परीक्षण चेतावनी चलाएँ | needs human check |
 | text.front.s1.btn.playing | Playing | चल रही है | needs human check |
 | text.front.s1.btn.listen | Open Listen | सुनना खोलें | needs human check |

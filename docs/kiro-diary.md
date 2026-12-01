@@ -16,10 +16,13 @@ A running log of how Dead Air was built with Kiro.
 | 21 Nov 2026 | MacBook Pro M4 built-in speakers, full volume, about 85 dB | Samsung Galaxy S25 Ultra | 8 ft (2.4 m) | Indoors, some distant household noise | Not counted | Both plays heard every time, no errors |
 | 21 Nov 2026 | MacBook Pro M4 built-in speakers, full volume, about 85 dB | Samsung Galaxy S25 Ultra | 15 ft (4.6 m) | Indoors, some distant household noise | Not counted | Alerts received, but sometimes only one of the two plays was heard |
 | 21 Nov 2026 | MacBook Pro M4 built-in speakers, full volume, about 85 dB | Samsung Galaxy S25 Ultra | 21 ft (6.4 m), next room through an open doorway | Indoors, some distant household noise | 4 | 3 of 4 alerts received, each on one play only |
+| 1 Dec 2026 | MacBook Pro M4 built-in speakers | iPad Pro M5, Chrome | About 10 ft (3.0 m), across a room | Indoors, some noise | 4 or 5, not counted exactly | Alert received, successes not counted |
 
 These results are informal. Exact counts over 10 presses per distance are still to do.
 
 Playing each alert twice is what kept alerts arriving when single plays were missed.
+
+The 1 Dec 2026 row used an alert sent with TEST off. It is the clip used in the demo video.
 
 ## Spec 1: Message code (19 Nov 2026)
 
@@ -324,3 +327,16 @@ The README was split in two. `README.md` is the one-minute version (86 lines): t
 - **Licence.** The MIT text moved from the README into a new `LICENSE` file at the root.
 - **Checks.** Every image path, relative link and heading anchor in both files resolves, every `picture`, `p` and `sub` tag is closed, and the six outside links answered 200. The font licence (name, SIL Open Font License 1.1, package and version) stays named in `README.md`, as the style rules ask.
 - **Not changed:** the phone checks. The request had a placeholder for a list of checks run on the owner's phone, with no list filled in, so no new real-device result was written anywhere.
+
+## Final README pass (1 Dec 2026)
+Files: `README.md`, `DOCUMENTATION.md`, `docs/kiro-diary.md`, `src/languages/strings.hi.ts`, `docs/translation-check.md`. No spec.
+- **Demo video.** The README links row now links to https://youtu.be/oC1lOp0sV-c. Devpost is still "coming soon".
+- **TEST wording.** "Every demo and sample alert is a TEST alert." is replaced in both files. The new text says the Play test alert button and every built-in sample send a TEST alert, and that the demo video shows one alert sent with TEST off, to show a real alert card. Promise 3 covers every sample and demo in the repo. The video is not in the repo, and no sample or button in the repo was changed.
+- **iPad field test.** Reported by the owner, not seen by me. On 1 Dec 2026 the MacBook Pro M4 played an alert through its built-in speakers, and an iPad Pro M5 in Chrome received it from about 10 ft (3.0 m) across a room, indoors, with some noise. There were 4 or 5 tries, not counted exactly, and the number that got through was not counted. The alert was sent with TEST off and is the clip in the demo video. It is a new row in the field test table above, in both field test tables in the README and DOCUMENTATION, and in the known limits. The claim that nothing was tried on iOS is gone. The limits now say one iPad was tried, and that no iPhone and no Safari were.
+- **Phone checks.** Reported by the owner, run by hand on a Samsung Galaxy S25 Ultra in Chrome, all worked: opening the app in airplane mode after one load, receiving an alert in airplane mode, opening the front page with no network, adding it to the Home Screen and opening it from there, switching between English and Hindi, the flash and buzz on a new alert, and Read aloud. The known limits line that said these were not run now lists them. Still not run: the Pass it on check on real devices, and a controlled test of each feature in a closed room with the noise raised step by step from quiet to loud.
+- **Credits.** The demo video line (animation made with HyperFrames and Claude Code, computer voice narration, real demo clip and Kiro screen recording) is in the README credits and in the full credits in DOCUMENTATION.
+- **Commit numbers.** At commit `88c9fa4`, `git rev-list --count HEAD` gives 34 and the Claude trailer count gives 2. This commit is the 35th and has no trailer.
+- **Hindi under the headline.** `front.s1.under` was rewritten to match the current English. It is marked "needs human check" in `docs/translation-check.md`, which still lists 316 entries, 0 checked.
+- **promo/.** There is no `promo/` folder in the repo, so `.gitignore` is unchanged.
+- **Checks.** Typecheck is clean. `npm test`: 190 test files, 1805 tests, all passing. `npm run build` passed with the offline check OK. `npm run translations:check` says the files are up to date.
+- **Not changed:** the front page list of informal tests still names only the Samsung results. It does not say anything that is now false.
